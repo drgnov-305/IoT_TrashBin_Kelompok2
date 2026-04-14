@@ -1,32 +1,22 @@
 {
   "version": 1,
-  "author": "Kelompok 2 - Trash Detection",
+  "author": "AHS",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 208.48, "left": 264, "attrs": {} },
-    {
-      "type": "wokwi-hc-sr04",
-      "id": "ultrasonic",
-      "top": 49.5,
-      "left": 226.3,
-      "attrs": { "distance": "50" }
-    },
-    {
-      "type": "wokwi-servo",
-      "id": "servo",
-      "top": 305.2,
-      "left": 499.2,
-      "attrs": { "horn": "single" }
-    }
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp32", "top": -80, "left": -120, "attrs": {} },
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 50, "left": -150, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic", "top": -120, "left": 250, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 180, "left": 250, "attrs": {} }
   ],
   "connections": [
-    [ "ultrasonic:VCC", "esp:VIN", "red", [ "h0", "v140", "h160" ] ],
-    [ "ultrasonic:GND", "esp:GND.1", "black", [ "h10", "v160", "h150" ] ],
-    [ "ultrasonic:TRIG", "esp:D5", "yellow", [ "h20", "v180", "h140" ] ],
-    [ "ultrasonic:ECHO", "esp:D18", "green", [ "h30", "v200", "h130" ] ],
-    [ "servo:V+", "esp:VIN", "red", [ "h-10", "v220", "h-160" ] ],
-    [ "servo:GND", "esp:GND.2", "black", [ "h-20", "v240", "h-150" ] ],
-    [ "servo:PWM", "esp:D19", "orange", [ "h-30", "v260", "h-140" ] ]
-  ],
-  "dependencies": {}
+    [ "esp32:5V", "bb1:tp.1", "red", [ "v0" ] ],
+    [ "esp32:GND.1", "bb1:tn.1", "black", [ "v0" ] ],
+    [ "bb1:tp.25", "ultrasonic:VCC", "red", [ "v0" ] ],
+    [ "bb1:tn.25", "ultrasonic:GND", "black", [ "v0" ] ],
+    [ "esp32:5", "ultrasonic:TRIG", "blue", [ "v0" ] ],
+    [ "esp32:16", "ultrasonic:ECHO", "green", [ "v0" ] ],
+    [ "bb1:tp.30", "servo1:VCC", "red", [ "v0" ] ],
+    [ "bb1:tn.30", "servo1:GND", "black", [ "v0" ] ],
+    [ "esp32:13", "servo1:PWM", "orange", [ "v0" ] ]
+  ]
 }
